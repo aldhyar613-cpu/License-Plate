@@ -13,12 +13,13 @@ with gr.Blocks() as demo:
         with gr.Column():
             output_image = gr.Image(type="pil", label="Detection result...")
             output_image_cropped = gr.Image(type="pil", label="Cropped Object")
+            ocr_output = gr.Textbox(label="Nomor Pelat Terbaca (OCR)")
             status_box = gr.HTML(label="Status message")
 
     predict_btn.click(
         fn=plate_defect,
         inputs=input_image,
-        outputs=[output_image, output_image_cropped, status_box]
+        outputs=[output_image, output_image_cropped, status_box, ocr_output]
     )
 
 demo.launch()
